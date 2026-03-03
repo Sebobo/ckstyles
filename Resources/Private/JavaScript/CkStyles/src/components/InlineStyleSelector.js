@@ -7,55 +7,52 @@ import PresetType from '../PresetType';
 import { selectors } from '@neos-project/neos-ui-redux-store';
 import * as CkEditorApi from '@neos-project/neos-ui-ckeditor5-bindings';
 
-@connect(
-	state => ({
-		formattingUnderCursor: selectors.UI.ContentCanvas.formattingUnderCursor(state),
-	})
-)
+@connect((state) => ({
+    formattingUnderCursor: selectors.UI.ContentCanvas.formattingUnderCursor(state),
+}))
 export default class InlineStyleSelector extends PureComponent {
-	static propTypes = {
-		// from outside props
-		presetIdentifier: PropTypes.string.isRequired,
-		presetConfiguration: PresetType.isRequired,
+    static propTypes = {
+        // from outside props
+        presetIdentifier: PropTypes.string.isRequired,
+        presetConfiguration: PresetType.isRequired,
 
-		// from @connect
-		formattingUnderCursor: PropTypes.object
-	};
+        // from @connect
+        formattingUnderCursor: PropTypes.object,
+    };
 
-	constructor(...args) {
-		super(...args);
+    constructor(...args) {
+        super(...args);
 
-		this.handleOnSelect = this.handleOnSelect.bind(this);
-	}
+        this.handleOnSelect = this.handleOnSelect.bind(this);
+    }
 
-	render() {
-		const optionsForSelect = Object.entries(this.props.presetConfiguration.options)
-			.map(([optionIdentifier, optionConfiguration]) => ({
-				value: optionIdentifier,
-				label: optionConfiguration.label
-			}));
+    render() {
+        const optionsForSelect = Object.entries(this.props.presetConfiguration.options).map(
+            ([optionIdentifier, optionConfiguration]) => ({
+                value: optionIdentifier,
+                label: optionConfiguration.label,
+            }),
+        );
 
-		if (optionsForSelect.length === 0) {
-			return null;
-		}
+        if (optionsForSelect.length === 0) {
+            return null;
+        }
 
-		const currentValue = this.props.formattingUnderCursor[`inlineStyles:${this.props.presetIdentifier}`];
+        const currentValue = this.props.formattingUnderCursor[`inlineStyles:${this.props.presetIdentifier}`];
 
-		return (
-			<SelectBox
-				options={optionsForSelect}
-				value={currentValue}
-				allowEmpty={true}
-				placeholder={this.props.presetConfiguration.label}
-				onValueChange={this.handleOnSelect}
-			/>
-		);
-	}
+        return (
+            <SelectBox
+                options={optionsForSelect}
+                value={currentValue}
+                allowEmpty={true}
+                placeholder={this.props.presetConfiguration.label}
+                onValueChange={this.handleOnSelect}
+                className="techdivision-ckstyles-inline-style-selector"
+            />
+        );
+    }
 
-	handleOnSelect(optionIdentifier) {
-		CkEditorApi.executeCommand(
-			`inlineStyles:${this.props.presetIdentifier}`,
-			{ value: optionIdentifier }
-		);
-	}
+    handleOnSelect(optionIdentifier) {
+        CkEditorApi.executeCommand(`inlineStyles:${this.props.presetIdentifier}`, { value: optionIdentifier });
+    }
 }

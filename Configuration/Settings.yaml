@@ -46,6 +46,9 @@ Neos:
   Neos:
     Ui:
       resources:
+        stylesheets:
+          'TechDivision.CkStyles:Styles':
+            resource: resource://TechDivision.CkStyles/Public/Styles/CkStyles/Plugin.css
         javascript:
           'TechDivision.CkStyles:Styles':
             resource: resource://TechDivision.CkStyles/Public/JavaScript/CkStyles/Plugin.js
