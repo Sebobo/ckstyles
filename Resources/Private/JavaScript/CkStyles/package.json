@@ -11,5 +11,6 @@
   },
   "neos": {
     "buildTargetDirectory": "../../../Public/JavaScript/CkStyles"
-  }
+  },
+  "packageManager": "yarn@4.13.0"
 }

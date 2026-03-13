@@ -1,7 +1,14 @@
-.techdivision-ckstyles-inline-style-selector {
+.techdivision-ckstyles-inline-style-selector,
+.techdivision-ckstyles-block-style-selector {
     min-width: auto;
 }
 
-.techdivision-ckstyles-block-style-selector {
-    min-width: auto;
+.techdivision-ckstyles__option {
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 40px;
+    padding-top: 0;
+    padding-bottom: 0;
 }
