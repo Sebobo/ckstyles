@@ -13,10 +13,16 @@ export default PropTypes.shape({
     label: PropTypes.string.isRequired,
 
     // keys are the option values
-    options: PropTypes.objectOf(PropTypes.shape({
-        label: PropTypes.string.isRequired,
-        attribute: PropTypes.string,
-        attributeValue: attributeValueOrCssClass,
-        cssClass: attributeValueOrCssClass,
-    })),
+    options: PropTypes.objectOf(
+        PropTypes.shape({
+            label: PropTypes.string.isRequired,
+            secondaryLabel: PropTypes.string,
+            icon: PropTypes.string,
+            preview: PropTypes.string,
+            group: PropTypes.string,
+            attribute: PropTypes.string,
+            attributeValue: attributeValueOrCssClass,
+            cssClass: attributeValueOrCssClass,
+        }),
+    ),
 });

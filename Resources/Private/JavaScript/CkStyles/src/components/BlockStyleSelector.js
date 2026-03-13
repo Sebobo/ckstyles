@@ -1,11 +1,12 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
-import { SelectBox } from '@neos-project/react-ui-components';
 import { connect } from 'react-redux';
-import PresetType from '../PresetType';
-
+import { SelectBox } from '@neos-project/react-ui-components';
 import { selectors } from '@neos-project/neos-ui-redux-store';
 import * as CkEditorApi from '@neos-project/neos-ui-ckeditor5-bindings';
+
+import PresetType from '../PresetType';
+import StyleOption from './StyleOption';
 
 @connect((state) => ({
     formattingUnderCursor: selectors.UI.ContentCanvas.formattingUnderCursor(state),
@@ -31,6 +32,10 @@ export default class BlockStyleSelector extends PureComponent {
             ([optionIdentifier, optionConfiguration]) => ({
                 value: optionIdentifier,
                 label: optionConfiguration.label,
+                secondaryLabel: optionConfiguration.secondaryLabel || this.props.presetConfiguration.label,
+                icon: optionConfiguration.icon,
+                preview: optionConfiguration.preview,
+                group: optionConfiguration.group,
             }),
         );
 
@@ -48,6 +53,7 @@ export default class BlockStyleSelector extends PureComponent {
                 placeholder={this.props.presetConfiguration.label}
                 onValueChange={this.handleOnSelect}
                 className="techdivision-ckstyles-block-style-selector"
+                ListPreviewElement={StyleOption}
             />
         );
     }
