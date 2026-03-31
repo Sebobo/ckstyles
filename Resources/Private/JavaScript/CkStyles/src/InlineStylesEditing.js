@@ -38,23 +38,8 @@ export default (presetIdentifier, presetConfiguration) =>
                 };
             });
 
-            // Custom downcast converter (model to view)
-            optionIdentifiers.forEach((optionIdentifier) => {
-                const options = presetConfiguration.options[optionIdentifier];
-                const { attribute } = options;
-                const classes = options.attributeValue || options.cssClass;
-
-                this.editor.conversion.for('downcast').attributeToElement({
-                    model: {
-                        key: modelAttributeKey,
-                        value: optionIdentifier,
-                    },
-                    view: {
-                        name: 'span',
-                        attributes: { [attribute ? attribute : 'class']: classes },
-                    },
-                });
-            });
+            // Custom downcast converter (model to view) - single call with all values
+            this.editor.conversion.for('downcast').attributeToElement(config);
 
             // Custom upcast converter (view to model) - handle multiple CSS classes
             // Uses low-level conversion to allow multiple preset converters to process the same span
